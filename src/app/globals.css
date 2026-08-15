@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------
+   TOKEN SYSTEM — "harbor logbook"
+   Grounded in Jericoacoara-style coastal tourism: deep lagoon teal,
+   sun-bleached dune sand, sunset coral for urgency, an ink-on-paper
+   ledger feel for the data-dense ops screens.
+------------------------------------------------------------------------ */
+:root {
+  --paper: #faf7f1;
+  --paper-raised: #ffffff;
+  --ink: #1b2b2a;
+  --ink-soft: #4d5f5c;
+  --lagoon: #0f3b3f;
+  --lagoon-deep: #0a2c2f;
+  --lagoon-bright: #3fa9a0;
+  --dune: #e4c9a0;
+  --dune-soft: #f1e2c6;
+  --coral: #e2593f;
+  --coral-soft: #f7ded6;
+  --line: #e4ddce;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-public-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-lagoon: var(--lagoon);
+  --color-lagoon-deep: var(--lagoon-deep);
+  --color-lagoon-bright: var(--lagoon-bright);
+  --color-dune: var(--dune);
+  --color-dune-soft: var(--dune-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature element: tide-dot capacity indicator used on the calendar
+   screen — filled dots for booked spots, hollow for open, echoing a
+   dive-table / tide-chart reference from the tourism domain itself. */
+.tide-dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.tide-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.tide-dot.filled {
+  background: var(--lagoon-bright);
+}
+.tide-dot.full {
+  background: var(--coral);
+}
+
+::selection {
+  background: var(--dune);
+  color: var(--lagoon-deep);
+}
